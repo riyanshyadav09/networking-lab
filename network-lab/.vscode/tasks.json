@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Docker: Start networking lab",
+      "type": "shell",
+      "command": "docker compose up -d",
+      "group": "build"
+    },
+    {
+      "label": "Docker: Stop networking lab",
+      "type": "shell",
+      "command": "docker compose down",
+      "group": "build"
+    },
+    {
+      "label": "Kubernetes: Apply networking lab",
+      "type": "shell",
+      "command": "kubectl apply -f kubernetes/network-lab.yaml",
+      "group": "build"
+    },
+    {
+      "label": "Kubernetes: Watch lab pods",
+      "type": "shell",
+      "command": "kubectl get pods -n network-lab --watch",
+      "isBackground": true
+    }
+  ]
+}

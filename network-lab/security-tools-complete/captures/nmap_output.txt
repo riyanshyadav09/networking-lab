@@ -1,0 +1,2 @@
+# Nmap 7.99 scan initiated Fri Aug 14 19:43:00 2026 as: /usr/lib/nmap/nmap -sS -p 1-1024 -T4 --open -oN /captures/nmap_output.txt gateway
+# Nmap done at Fri Aug 14 19:43:00 2026 -- 1 IP address (1 host up) scanned in 0.19 seconds

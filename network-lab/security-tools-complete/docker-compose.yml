@@ -1,0 +1,29 @@
+name: private-security-lab
+
+services:
+  analyzer:
+    build: .
+    image: private-network-lab/analyzer-complete:local
+    command: ["sleep", "infinity"]
+    cap_add: [NET_ADMIN, NET_RAW]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./captures:/captures
+    networks: [frontend, backend]
+
+  zeek:
+    image: zeek/zeek:lts
+    command: ["sleep", "infinity"]
+    cap_add: [NET_RAW]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./captures:/captures
+    networks: [frontend]
+
+networks:
+  frontend:
+    external: true
+    name: network-lab_frontend
+  backend:
+    external: true
+    name: network-lab_backend

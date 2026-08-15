@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Fri Aug 14 19:59:58 2026 as: /usr/lib/nmap/nmap -p- -T4 -oN /captures/192.168.1.11_allports.txt 192.168.1.11
+setup_target: failed to determine route to 192.168.1.11
+WARNING: No targets were specified, so 0 hosts scanned.
+# Nmap done at Fri Aug 14 19:59:58 2026 -- 0 IP addresses (0 hosts up) scanned in 0.03 seconds

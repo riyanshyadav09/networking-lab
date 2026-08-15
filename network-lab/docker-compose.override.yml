@@ -1,0 +1,6 @@
+services:
+  gateway:
+    networks: [frontend, backend, edge]
+
+networks:
+  edge: {}
