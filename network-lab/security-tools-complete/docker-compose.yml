@@ -20,6 +20,19 @@ services:
       - ./captures:/captures
     networks: [frontend]
 
+  cracker:
+    build:
+      context: .
+      dockerfile: Dockerfile.cracker
+    image: private-network-lab/cracker:local
+    command: ["sleep", "infinity"]
+    cap_add: [NET_ADMIN, NET_RAW]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./wordlists:/wordlists
+      - ./captures:/captures
+    networks: [frontend, backend]
+
 networks:
   frontend:
     external: true

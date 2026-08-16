@@ -1,0 +1,32 @@
+FROM kalilinux/kali-rolling
+
+# Install common cracking and wordlist tools. Some tools (hashcat GPU) require host GPU drivers and
+# container runtime (NVIDIA Container Toolkit) to access the GPU — see the note below.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       git wget curl ca-certificates build-essential pkg-config \
+       python3 python3-pip python3-venv \
+       ruby ruby-dev \
+       john hashcat hydra medusa ncrack crunch \
+       tcpdump tshark \
+       ruby-dev \
+       wordlists \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install CeWL (ruby gem) and clone/seal additional tools
+RUN gem install cewl || true
+
+# Clone CUPP and SecLists into /opt for easy access
+RUN mkdir -p /opt/tools /wordlists /captures \
+    && git clone https://github.com/Mebus/cupp.git /opt/tools/cupp || true \
+    && git clone https://github.com/danielmiessler/SecLists.git /opt/tools/SecLists || true
+
+# Small wrapper to ensure PATH and helpful aliases
+RUN ln -s /opt/tools/SecLists /wordlists/SecLists || true
+
+# Note about hashcat GPU: to use GPU acceleration you must run the container with the
+# appropriate device and runtime support (e.g., --gpus all with NVIDIA Container Toolkit)
+# and the host must have compatible drivers. Without that, hashcat will run in CPU mode or may fail.
+
+CMD ["sleep", "infinity"]
